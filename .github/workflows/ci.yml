@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Protocol + DSP unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run shared module tests
+        run: |
+          # Hide the preinstalled Android SDK so settings.gradle.kts skips the app module.
+          unset ANDROID_HOME ANDROID_SDK_ROOT
+          chmod +x gradlew
+          ./gradlew --no-daemon :shared:t310-protocol:test :shared:audio-dsp:test
+
+  scripts-lint:
+    name: Python scripts compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m py_compile scripts/*.py
+
+  android-build:
+    name: Android debug build (best effort)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch sherpa-onnx library (not stored in git)
+        run: |
+          mkdir -p apps/android/libs
+          curl -fL -o apps/android/libs/sherpa-onnx.aar \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.40/sherpa-onnx-static-link-onnxruntime-1.12.40.aar
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :apps:android:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sammy-buds-ai-debug-apk
+          path: apps/android/build/outputs/apk/debug/*.apk

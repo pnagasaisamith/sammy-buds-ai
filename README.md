@@ -8,6 +8,7 @@ Noise control, EQ, gestures and a built-in sound lab, driven by a protocol decod
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![Tested](https://img.shields.io/badge/tested%20on-real%20T310%20hardware-0EA5E9?style=for-the-badge)
+![CI](https://img.shields.io/github/actions/workflow/status/pnagasaisamith/sammy-buds-ai/ci.yml?branch=main&style=for-the-badge&label=CI)
 ![License](https://img.shields.io/badge/license-MIT-22C55E?style=for-the-badge)
 
 </div>
