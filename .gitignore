@@ -14,3 +14,7 @@ apps/android/src/main/assets/model-en-us/
 *.jks
 *.keystore
 .env
+
+# python
+__pycache__/
+*.pyc
