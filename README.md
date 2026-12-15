@@ -1,6 +1,35 @@
-# Sammy Buds AI
+<div align="center">
 
-Independent companion software for the **realme Buds T310** (product id `063C12`). Not affiliated with realme.
+# 🎧 Sammy Buds AI
+
+**An independent, open-source Android companion for the realme Buds T310.**
+Noise control, EQ, gestures and a built-in sound lab, driven by a protocol decoded from the real earbuds.
+
+![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Tested](https://img.shields.io/badge/tested%20on-real%20T310%20hardware-0EA5E9?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-22C55E?style=for-the-badge)
+
+</div>
+
+> Not affiliated with realme. Product id `063C12`, firmware 1.1.0.45.
+
+## Why it's different
+
+- **Verified writes.** Every control change is read back from the earbuds before the app reports success, so a toggle never lies.
+- **Protocol from real bytes.** The frame codec and decoders are unit-tested against bytes captured from a physical T310.
+- **No cloud, no account.** Nothing leaves your phone. No API keys live in this repo.
+- **Independent code.** The repo contains no realme app code, binaries or assets. The protocol notes in [docs/REALME_LINK_FINDINGS.md](docs/REALME_LINK_FINDINGS.md) describe interoperability findings only.
+
+```mermaid
+flowchart LR
+    T310["realme Buds T310"] <-->|Bluetooth SPP| P["t310-protocol<br/>codec + commands"]
+    P --> A["Android app<br/>Kotlin + Compose"]
+    D["audio-dsp<br/>EQ, compressor, limiter"] --> A
+    A --> UI["ANC, EQ, gestures,<br/>Sound Lab, Mic Lab"]
+```
+
+Every earbud control in the app was tested on a real T310, and each write is read back before the app reports success. See [docs/T310_CAPABILITY_MATRIX.md](docs/T310_CAPABILITY_MATRIX.md).
 
 Every earbud control in the app was tested on a real T310 (firmware 1.1.0.45), and each write is read back before the app reports success. See [docs/T310_CAPABILITY_MATRIX.md](docs/T310_CAPABILITY_MATRIX.md).
 
