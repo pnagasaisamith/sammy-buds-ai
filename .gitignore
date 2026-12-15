@@ -1,0 +1,16 @@
+﻿# build output and tooling
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+dist/
+*.apk
+*.aab
+# large third-party binaries, fetched separately (see README: Voice and wake word)
+apps/android/libs/*.aar
+apps/android/src/main/assets/model-en-us/
+# secrets, never commit
+*.jks
+*.keystore
+.env

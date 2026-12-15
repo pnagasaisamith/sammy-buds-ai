@@ -1,0 +1,77 @@
+{
+  "started": "2026-12-14T18:35:21.321624+00:00",
+  "port": "COM3",
+  "steps": [
+    {
+      "op": "read",
+      "tx": "aa 09 00 00 0c 01 41 02 00 01 01",
+      "rx": "00 01 01 08",
+      "latency_ms": 58.1,
+      "step": "save original",
+      "reported": "0x08 ANC strong"
+    },
+    {
+      "op": "write",
+      "tx": "aa 0a 00 00 04 04 42 03 00 01 01 01",
+      "rx": "00",
+      "latency_ms": 85.0,
+      "status": 0,
+      "step": "set Off",
+      "requested": "0x01"
+    },
+    {
+      "op": "read",
+      "tx": "aa 09 00 00 0c 01 43 02 00 01 01",
+      "rx": "00 01 01 01",
+      "latency_ms": 91.2,
+      "step": "read back Off",
+      "requested": "0x01",
+      "reported": "0x01 Off",
+      "match": true
+    },
+    {
+      "op": "write",
+      "tx": "aa 0a 00 00 04 04 44 03 00 01 01 02",
+      "rx": "00",
+      "latency_ms": 42.9,
+      "status": 0,
+      "step": "set Transparency",
+      "requested": "0x02"
+    },
+    {
+      "op": "read",
+      "tx": "aa 09 00 00 0c 01 45 02 00 01 01",
+      "rx": "00 01 01 02",
+      "latency_ms": 50.5,
+      "step": "read back Transparency",
+      "requested": "0x02",
+      "reported": "0x02 Transparency",
+      "match": true
+    },
+    {
+      "op": "write",
+      "tx": "aa 0a 00 00 04 04 46 03 00 01 01 08",
+      "rx": "00",
+      "latency_ms": 35.2,
+      "status": 0,
+      "step": "set ANC strong",
+      "requested": "0x08"
+    },
+    {
+      "op": "read",
+      "tx": "aa 09 00 00 0c 01 47 02 00 01 01",
+      "rx": "00 01 01 08",
+      "latency_ms": 146.4,
+      "step": "read back ANC strong",
+      "requested": "0x08",
+      "reported": "0x08 ANC strong",
+      "match": true
+    }
+  ],
+  "result": "PASS",
+  "original": 8,
+  "restored": true,
+  "final_mode": "0x08 ANC strong",
+  "pushes_seen": [],
+  "finished": "2026-12-14T18:35:25.689956+00:00"
+}

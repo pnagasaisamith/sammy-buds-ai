@@ -1,0 +1,183 @@
+﻿{
+  "started": "2026-12-14T18:31:38.313678+00:00",
+  "port": "COM3",
+  "classification": "REAL_DEVICE_TESTED",
+  "queries": [
+    {
+      "name": "command_bitmap",
+      "cmd": "0x0100",
+      "tx": "aa 07 00 00 00 01 01 00 00",
+      "rx": "00 bf 1f 5a 20 45 04 40 00",
+      "latency_ms": 212.1,
+      "decoded": {
+        "bits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17,
+          19,
+          20,
+          22,
+          29,
+          32,
+          34,
+          38,
+          42,
+          54
+        ]
+      }
+    },
+    {
+      "name": "product_id",
+      "cmd": "0x0103",
+      "tx": "aa 07 00 00 03 01 02 00 00",
+      "rx": "00 12 3c 06",
+      "latency_ms": 214.8,
+      "decoded": {
+        "product_id": "063C12"
+      }
+    },
+    {
+      "name": "firmware",
+      "cmd": "0x0105",
+      "tx": "aa 07 00 00 05 01 03 00 00",
+      "rx": "00 01 32 2c 32 2c 31 2e 31 2e 30 2e 34 35",
+      "latency_ms": 202.8,
+      "decoded": {
+        "raw": "2,2,1.1.0.45"
+      }
+    },
+    {
+      "name": "battery",
+      "cmd": "0x0106",
+      "tx": "aa 07 00 00 06 01 04 00 00",
+      "rx": "00 02 02 64 03 00",
+      "latency_ms": 205.6,
+      "decoded": {
+        "right": {
+          "percent": 100,
+          "charging": false
+        },
+        "case": {
+          "percent": 0,
+          "charging": false
+        }
+      }
+    },
+    {
+      "name": "wear",
+      "cmd": "0x0109",
+      "tx": "aa 07 00 00 09 01 05 00 00",
+      "rx": "00 02 02 03 01 00",
+      "latency_ms": 201.7,
+      "decoded": {
+        "right": "in ear",
+        "left": "in case, lid closed"
+      }
+    },
+    {
+      "name": "anc_mode",
+      "cmd": "0x010C",
+      "tx": "aa 09 00 00 0c 01 06 02 00 01 01",
+      "rx": "00 01 01 08",
+      "latency_ms": 208.1,
+      "decoded": {
+        "mask": 8,
+        "mode": "ANC strong"
+      }
+    },
+    {
+      "name": "anc_hold_cycle",
+      "cmd": "0x010C",
+      "tx": "aa 09 00 00 0c 01 07 02 00 02 01",
+      "rx": "00 02 01 0a",
+      "latency_ms": 202.4,
+      "decoded": {
+        "mask": 10
+      }
+    },
+    {
+      "name": "feature_switches",
+      "cmd": "0x010D",
+      "tx": "aa 0f 00 00 0d 01 08 08 00 07 05 06 09 11 1a 1b 1d",
+      "rx": "00 07 05 00 06 00 09 00 11 01 1a 01 1b 00 1d 01",
+      "latency_ms": 201.4,
+      "decoded": {
+        "unknown_05": 0,
+        "game_mode": 0,
+        "voice_enhance": 0,
+        "dual_connection": 1,
+        "wind_noise_reduction": 1,
+        "spatial_3d": 0,
+        "dynamic_bass": 1
+      }
+    },
+    {
+      "name": "current_eq",
+      "cmd": "0x010F",
+      "tx": "aa 07 00 00 0f 01 09 00 00",
+      "rx": "00 03",
+      "latency_ms": 205.2,
+      "decoded": {
+        "id": 3,
+        "name": "Clear Bass"
+      }
+    },
+    {
+      "name": "dual_connection_list",
+      "cmd": "0x0112",
+      "tx": "aa 07 00 00 12 01 0a 00 00",
+      "rx": "00 02 xx xx xx xx xx xx 0e 02 00 0b <name 11 bytes: phone model> xx xx xx xx xx xx 0a 02 01 07 <name 7 bytes: PC name>",
+      "latency_ms": 201.7,
+      "decoded": null
+    },
+    {
+      "name": "custom_eq_list",
+      "cmd": "0x0122",
+      "tx": "aa 07 00 00 22 01 0b 00 00",
+      "rx": "00 00",
+      "latency_ms": 215.0,
+      "decoded": null
+    },
+    {
+      "name": "dynamic_sound_bands",
+      "cmd": "0x012C",
+      "tx": "aa 07 00 00 2c 01 0c 00 00",
+      "rx": "00 03 fb 05 00 01 fb 05 00 02 fb 05 00 03",
+      "latency_ms": 206.0,
+      "decoded": [
+        {
+          "band": 1,
+          "level": 0
+        },
+        {
+          "band": 2,
+          "level": 0
+        },
+        {
+          "band": 3,
+          "level": 0
+        }
+      ]
+    },
+    {
+      "name": "event_codes_offered",
+      "cmd": "0x0200",
+      "tx": "aa 07 00 00 00 02 0d 00 00",
+      "rx": "00 09 01 02 03 04 05 06 0d f1 f4",
+      "latency_ms": 215.9,
+      "decoded": null
+    }
+  ],
+  "unsolicited": [],
+  "finished": "2026-12-14T18:31:44.370491+00:00"
+}
